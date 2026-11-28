@@ -36,8 +36,8 @@
 The RESTful API is provided by `server.js` and returns JSON. **No login is required** for the API. All routes read and write the same MongoDB `prompts` collection as the web pages.
 
 **Before testing**
-1. Set `MONGODB_URI` in `.env` (or use the default local MongoDB) and run `node seed.js` once to create the sample data.
-2. Start the server with `npm start` (it listens on port 8099).
+1. Run `npm install`.
+2. Start the server with `npm start`.
 3. Run the commands below in a second terminal.
 
 **Prompt fields:** `title` (required), `content` (required), `category` (optional).
