@@ -1,7 +1,7 @@
 # Comp3810 Group 28 Project
 ## 1. Project info
-- Project name: 
-- Description: 
+- Project name: Prompt Blog System
+- Description: A web app for managing prompts. Users log in, then create, search, edit and delete prompts (title, content, category) through web pages, and a RESTful API provides the same CRUD operations without login. Built with Express.js, EJS and MongoDB (Mongoose).
 
 ## 2. Group info
 - Group number: 28
@@ -23,7 +23,6 @@
   - `User.js`: Defines user data structure including username and password.
   - `Prompt.js`: Defines prompt data structure including title, content, category and an owner reference linking to a User.
 - `views/`: 
-- `public/`: 
 
 ## 4. Operation guides
 ### 4.1 Use of Login/Logout pages
