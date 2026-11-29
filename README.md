@@ -18,18 +18,48 @@
 
 ## 3. Project file intro
 - `server.js`:This part is responsible for starting the web server, connecting the application to MongoDB through Mongoose, configuring EJS and middleware, and integrating the login/logout, CRUD web pages and RESTful API routes. 
-- `package.json`: 
+- `package.json`: Defines the Node.js project metadata, scripts, and required dependencies (express, mongoose, ejs, cookie-session, and dotenv), with server.js as the main application entry point.
 - `models/`: Contains Mongoose data models for MongoDB.
   - `User.js`: Defines user data structure including username and password.
   - `Prompt.js`: Defines prompt data structure including title, content, category and an owner reference linking to a User.
-- `views/`: 
+- `views/`: The default template directory used to store all server-rendered HTML templates.
+  - `login.ejs`: Renders the login page with username and password inputs and displays error messages when authentication fails.
+  - `prompts.ejs`: Renders the main dashboard showing the logged-in user's name, a logout link, a search/filter bar, a button to create new prompts, and a list of prompt cards with edit and delete controls.
+  - `create.ejs`: Renders the form page for creating and submitting a new prompt (title, category, and content).
+  - `update.ejs`: Renders the edit form pre-populated with an existing prompt's details so changes can be saved.
 
 ## 4. Operation guides
 ### 4.1 Use of Login/Logout pages
-
+**Log in**
+1. Open the application in your browser (default http://localhost:8099/, which automatically redirects unauthenticated users to /login).
+2. Enter a valid Username and Password (for example, userA / AAA if the database was initialized with the seed script(seed.js)).
+3. Click Login
+   Success: You are redirected to the main dashboard (/prompts).
+   Failure: The login page reloads with an error message (Invalid username or password).
+   
+**Log out**
+1. From the main dashboard (/prompts), click the Logout link in the top-right header next to Welcome, <username>.
+2. Your session is cleared and you are redirected back to /login.
 
 ### 4.2 Use of CRUD web pages
-
+**Create**
+1. On the /prompts dashboard, click the green + Create New Prompt button.
+2. Fill in the Title (required), Category (optional, e.g., Art, Math, Writing), and Content (required) fields.
+3. Click Create Prompt to save the new entry and return to /prompts, or click Cancel to return without saving.
+   
+**Read**
+1. After logging in, view all saved prompts listed as cards displaying each prompt's Title, Category (defaults to Uncategorized if empty), and Content.
+2. To filter the list, enter keywords into Search Title and/or Category in the search bar and click Search (matches are case-insensitive and partial).
+3. Click Clear next to the Search button to reset all filters and display all prompts again.
+   
+**Update** 
+1. On the /prompts dashboard, find the prompt you want to modify and click its yellow Edit button.
+2. Modify the pre-filled Title, Category, or Content fields as needed (Title and Content cannot be left blank).
+3. Click Update Prompt to save your changes and return to /prompts, or click Cancel to discard changes.
+   
+**Delete** 
+1. On the /prompts dashboard, click the red Delete button on the prompt card you want to remove.
+2. Click OK on the browser confirmation dialog "Are you sure you want to delete this prompt?" to permanently delete the record and refresh the prompt list.
 
 ### 4.3 Use of RESTful CRUD services & CURL test commands
 
